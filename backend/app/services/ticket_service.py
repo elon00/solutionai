@@ -1,11 +1,10 @@
 import logging
-from datetime import datetime, date
-from typing import List, Optional
-from sqlalchemy.orm import Session
-from ..models import Ticket, ApiKey, User
-from ..config import settings
-from .ai_service import ai_service
+from datetime import date, datetime
 
+from sqlalchemy.orm import Session
+
+from ..models import ApiKey, Ticket
+from .ai_service import ai_service
 
 logger = logging.getLogger(__name__)
 
@@ -14,7 +13,7 @@ class TicketService:
     def __init__(self, db: Session):
         self.db = db
 
-    async def process_ticket(self, ticket_text: str, api_key: str, user_id: Optional[int] = None) -> Ticket:
+    async def process_ticket(self, ticket_text: str, api_key: str, user_id: int | None = None) -> Ticket:
         """Process a ticket through AI classification and save to database"""
 
         # Check rate limit
@@ -64,7 +63,7 @@ class TicketService:
         api_key_obj.requests_today += 1
         self.db.commit()
 
-    def get_recent_tickets(self, api_key: str, limit: int = 10) -> List[Ticket]:
+    def get_recent_tickets(self, api_key: str, limit: int = 10) -> list[Ticket]:
         """Get recent tickets for an API key"""
         return self.db.query(Ticket).filter(
             Ticket.api_key == api_key
@@ -97,7 +96,7 @@ class TicketService:
             "avg_processing_time": round(avg_processing_time, 3)
         }
 
-    def get_all_tickets(self, skip: int = 0, limit: int = 100) -> List[Ticket]:
+    def get_all_tickets(self, skip: int = 0, limit: int = 100) -> list[Ticket]:
         """Get all tickets (admin function)"""
         return self.db.query(Ticket).offset(skip).limit(limit).all()
 

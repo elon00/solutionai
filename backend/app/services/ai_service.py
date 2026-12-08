@@ -1,10 +1,11 @@
-import time
 import logging
-from typing import Dict, Any, Optional
-import openai
-import anthropic
-from ..config import settings
+import time
+from typing import Any
 
+import anthropic
+import openai
+
+from ..config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -14,7 +15,7 @@ class AIService:
         openai.api_key = settings.openai_api_key
         self.anthropic_client = anthropic.Anthropic(api_key=settings.anthropic_api_key)
 
-    async def classify_ticket(self, ticket_text: str) -> Dict[str, Any]:
+    async def classify_ticket(self, ticket_text: str) -> dict[str, Any]:
         """
         Classify ticket using AI with failover
         """
@@ -80,7 +81,7 @@ Strict JSON only."""
                     "provider": "fallback"
                 }
 
-    def _parse_ai_response(self, response_text: str) -> Dict[str, Any]:
+    def _parse_ai_response(self, response_text: str) -> dict[str, Any]:
         """Parse AI response and validate format"""
         import json
         import re
@@ -110,7 +111,7 @@ Strict JSON only."""
             return {
                 "label": "other",
                 "confidence": 0.0,
-                "summary": f"AI response parsing failed: {str(e)}"
+                "summary": f"AI response parsing failed: {e!s}"
             }
 
 

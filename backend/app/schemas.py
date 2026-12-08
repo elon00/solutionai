@@ -1,6 +1,6 @@
-from pydantic import BaseModel, Field
-from typing import Optional, List, Dict
 from datetime import datetime
+
+from pydantic import BaseModel, Field
 
 
 class TicketRequest(BaseModel):
@@ -32,13 +32,13 @@ class TicketResponse(BaseModel):
 class TicketStats(BaseModel):
     total_tickets: int = Field(..., description="Total number of tickets processed")
     avg_confidence: float = Field(..., description="Average confidence score")
-    label_distribution: Dict[str, int] = Field(..., description="Distribution of ticket labels")
+    label_distribution: dict[str, int] = Field(..., description="Distribution of ticket labels")
     avg_processing_time: float = Field(..., description="Average processing time in seconds")
 
 
 class ApiKeyCreate(BaseModel):
     customer_id: str = Field(..., description="Stripe customer ID")
-    rate_limit: Optional[int] = Field(100, description="Daily request limit")
+    rate_limit: int | None = Field(100, description="Daily request limit")
 
 
 class ApiKeyResponse(BaseModel):
@@ -69,10 +69,10 @@ class MetricsResponse(BaseModel):
     total_api_keys: int
     avg_processing_time: float
     uptime_seconds: int
-    memory_usage: Dict[str, float]
+    memory_usage: dict[str, float]
 
 
 class ErrorResponse(BaseModel):
     error: str = Field(..., description="Error message")
     code: str = Field(..., description="Error code")
-    details: Optional[Dict] = Field(None, description="Additional error details")
+    details: dict | None = Field(None, description="Additional error details")

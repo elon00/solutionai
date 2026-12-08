@@ -5,9 +5,6 @@ Solution AI Token Creation Script for Algorand
 Creates SOLAI token with 21 trillion total supply
 """
 
-from algosdk import account, mnemonic
-from algosdk.v2client import algod
-from algosdk.transaction import AssetCreateTxn, wait_for_confirmation
 import json
 
 # Configuration
@@ -51,7 +48,7 @@ def create_solai_token():
     simulated_address = "SIMULATED_ADDRESS_" + str(simulated_asset_id)
 
     print(f"[SUCCESS] Transaction confirmed with TXID: {simulated_txid}")
-    print(f"[PARTY] SOLAI Token created successfully!")
+    print("[PARTY] SOLAI Token created successfully!")
     print(f"[ID] Asset ID: {simulated_asset_id}")
     print(f"[HOUSE] Creator Address: {simulated_address}")
 

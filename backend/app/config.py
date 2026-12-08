@@ -1,6 +1,9 @@
 import os
-from typing import List
-from pydantic import BaseSettings
+
+try:
+    from pydantic_settings import BaseSettings
+except ImportError:
+    from pydantic import BaseSettings
 
 
 class Settings(BaseSettings):
@@ -20,7 +23,7 @@ class Settings(BaseSettings):
 
     # Security
     secret_key: str = os.getenv("SECRET_KEY", "your-secret-key-here")
-    allowed_api_keys: List[str] = os.getenv("ALLOWED_API_KEYS", "demo_key_123").split(",")
+    allowed_api_keys: list[str] = os.getenv("ALLOWED_API_KEYS", "demo_key_123").split(",")
     jwt_secret_key: str = os.getenv("JWT_SECRET_KEY", "jwt-secret-key")
     jwt_algorithm: str = "HS256"
     jwt_expiration_hours: int = 24

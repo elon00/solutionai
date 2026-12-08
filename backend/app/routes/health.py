@@ -1,11 +1,12 @@
-from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
-import psutil
 import time
 from datetime import datetime
 
-from ..database import get_db
+import psutil
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
 from ..config import settings
+from ..database import get_db
 from ..schemas import HealthCheck, MetricsResponse
 
 router = APIRouter(prefix="/health", tags=["health"])
@@ -42,7 +43,7 @@ async def detailed_health_check(db: Session = Depends(get_db)):
         db.execute("SELECT 1")
         db_status = "healthy"
     except Exception as e:
-        db_status = f"unhealthy: {str(e)}"
+        db_status = f"unhealthy: {e!s}"
 
     # System metrics
     uptime = time.time() - START_TIME

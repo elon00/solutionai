@@ -1,12 +1,12 @@
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
-from typing import List
-from ..database import get_db
-from ..services.ticket_service import TicketService
-from ..models import Ticket
-from ..schemas import TicketRequest, TicketResponse, TicketStats
+
 from ..auth import get_current_api_key
-import logging
+from ..database import get_db
+from ..schemas import TicketRequest, TicketResponse, TicketStats
+from ..services.ticket_service import TicketService
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +51,7 @@ async def triage_ticket(
         raise HTTPException(status_code=500, detail="Internal server error")
 
 
-@router.get("/recent", response_model=List[dict])
+@router.get("/recent", response_model=list[dict])
 async def get_recent_tickets(
     request: Request,
     api_key: str = Depends(get_current_api_key),

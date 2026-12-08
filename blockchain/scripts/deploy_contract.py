@@ -5,11 +5,6 @@ Solution AI Smart Contract Deployment Script for Algorand
 Deploys the Ticket Manager smart contract
 """
 
-from algosdk import account, mnemonic
-from algosdk.v2client import algod
-from algosdk.transaction import ApplicationCreateTxn, wait_for_confirmation
-from algosdk.logic import get_application_address
-import base64
 import json
 
 # Configuration
@@ -66,7 +61,7 @@ def deploy_contract():
     simulated_app_address = "SIMULATED_APP_ADDRESS_" + str(simulated_app_id)
 
     print(f"[SUCCESS] Deployment transaction confirmed: {simulated_txid}")
-    print(f"[PARTY] Smart contract deployed successfully!")
+    print("[PARTY] Smart contract deployed successfully!")
     print(f"[ID] Application ID: {simulated_app_id}")
     print(f"[HOUSE] Contract Address: {simulated_app_address}")
 
@@ -86,7 +81,7 @@ def deploy_contract():
 
     print("[SAVE] Deployment info saved to contract_deployment.json")
     print("\n[ROCKET] Smart Contract Deployment Summary:")
-    print(f"   • Contract Name: Solution AI Ticket Manager")
+    print("   • Contract Name: Solution AI Ticket Manager")
     print(f"   • Application ID: {simulated_app_id}")
     print(f"   • Contract Address: {simulated_app_address}")
     print("   • Features: Ticket creation, NFT issuance, Token transfers")

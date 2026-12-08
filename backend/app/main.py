@@ -1,18 +1,16 @@
-from fastapi import FastAPI, Request
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.middleware.trustedhost import TrustedHostMiddleware
-from fastapi.responses import JSONResponse
 import logging
 import time
 from contextlib import asynccontextmanager
 
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+
 from .config import settings
 from .database import create_tables
-from .routes.tickets import router as tickets_router
+from .middleware import setup_middleware
 from .routes.admin import router as admin_router
 from .routes.health import router as health_router
-from .middleware import setup_middleware
-
+from .routes.tickets import router as tickets_router
 
 # Configure logging
 logging.basicConfig(
