@@ -6,6 +6,9 @@ except ImportError:
     try:
     from pydantic_settings import BaseSettings
 except ImportError:
+    try:
+    from pydantic_settings import BaseSettings
+except ImportError:
     from pydantic import BaseSettings
 
 
