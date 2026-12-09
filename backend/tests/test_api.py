@@ -1,20 +1,15 @@
-import pytest
-from httpx import AsyncClient
-from sqlalchemy.orm import Session
-import json
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
-from app.main import app
-from app.database import get_db
-from app.models import Ticket, ApiKey
+import pytest
 from app.config import settings
+from app.main import app
+from httpx import AsyncClient
 
 
 @pytest.fixture
 def test_db():
     """Create test database session"""
     # This would be replaced with a proper test database setup
-    pass
 
 
 @pytest.fixture

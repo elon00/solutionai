@@ -1,12 +1,12 @@
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
-from typing import List
 import logging
 
-from ..database import get_db
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
 from ..auth import validate_admin_key
-from ..models import Ticket, ApiKey, WebhookLog, AuditLog
-from ..schemas import WebhookLogResponse, ApiKeyResponse
+from ..database import get_db
+from ..models import ApiKey, AuditLog, Ticket, WebhookLog
+from ..schemas import ApiKeyResponse, WebhookLogResponse
 from ..services.ticket_service import TicketService
 
 router = APIRouter(prefix="/admin", tags=["admin"])

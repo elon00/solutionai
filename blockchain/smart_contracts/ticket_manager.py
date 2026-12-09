@@ -1,9 +1,5 @@
+
 from pyteal import *
-from algosdk.v2client import algod
-from algosdk import account, mnemonic, transaction
-from algosdk.transaction import ApplicationCreateTxn, wait_for_confirmation
-from algosdk.logic import get_application_address
-import base64
 
 # Ticket Manager Smart Contract for Solution AI on Algorand
 # This contract manages ticket creation, storage of hashes, and NFT issuance

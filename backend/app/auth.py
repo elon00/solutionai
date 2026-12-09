@@ -1,8 +1,10 @@
+import logging
+
 from fastapi import Depends, HTTPException, Request
 from sqlalchemy.orm import Session
-from .database import get_db
+
 from .config import settings
-import logging
+from .database import get_db
 
 logger = logging.getLogger(__name__)
 
